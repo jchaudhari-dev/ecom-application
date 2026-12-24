@@ -3,6 +3,7 @@ package com.ecom.app.service;
 import com.ecom.app.exception.APIException;
 import com.ecom.app.exception.ResourceNotFoundException;
 import com.ecom.app.model.Category;
+import com.ecom.app.payload.CategoryResponse;
 import com.ecom.app.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,7 +23,7 @@ public class CategoryServiceImpl implements CategoryService{
 //    private Long nextId;
 
     @Override
-    public List<Category> getAllCategories() {
+    public CategoryResponse getAllCategories() {
         List<Category> cat = categoryRepository.findAll();
         if(cat.isEmpty()){
             throw new APIException("There are no categories listed.");

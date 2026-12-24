@@ -1,13 +1,14 @@
 package com.ecom.app.service;
 
 import com.ecom.app.model.Category;
+import com.ecom.app.payload.CategoryResponse;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 public interface CategoryService {
 
-    List<Category> getAllCategories();
+    CategoryResponse getAllCategories();
 
     void createCategory(Category category);
 
